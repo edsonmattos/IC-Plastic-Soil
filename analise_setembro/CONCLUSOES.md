@@ -31,8 +31,11 @@ por variável, com gráficos de barra, dispersão e média. **Validação:** con
    PRJNA1021161, PRJNA564156, PRJNA630025 e PRJNA932786.
 4. **Plástico × sem plástico quase não é previsível** a partir dos gêneros (Random Forest: 63 % misturando projetos, 61 % num projeto novo; acaso = 50 %).
    **Biodegradável × não biodegradável não generaliza** (38 % num projeto novo; acaso = 33 %).
-5. **Diversidade alfa:** a queda aparece nos microcosmos (PLA e PET em PRJNA1155845, PBSA em PRJNA702448); os filmes de mulch no campo e o PE/PLA de PRJNA1021161 não mudam a diversidade
-   (gráficos de médias por projeto, painel c). O modelo misto confirma efeito de `POLYMER_TYPE` e `BIODEGRADABLE` dentro do projeto (p < 0,05).
+5. **Diversidade alfa: o sentido do efeito depende do desenho.** A queda aparece nos microcosmos (PLA e PET em PRJNA1155845, PBSA em PRJNA702448), mas no campo há
+   **aumento**: no mulch de milho (PRJNA1054347) o Shannon sobe no solo bulk (g = 2,422, q = 0,002, 12 × 6 amostras) e também na rizosfera (g = 0,52, q = 0,015);
+   nas dunas (PRJEB59875) o sentido é o mesmo na rizosfera, mas sem sobreviver à correção (g = 0,937, p = 0,049, q = 0,112). Só o PE/PLA de PRJNA1021161 fica sem efeito (gráficos de médias por projeto, painel c; `tabelas/04_alfa_efeito_por_projeto.csv`).
+   É por isso que a metanálise global dá g ≈ 0 com I² alto (item 2 da seção seguinte): efeitos reais em direções opostas, não ausência de efeito.
+   O modelo misto confirma efeito de `POLYMER_TYPE` e `BIODEGRADABLE` dentro do projeto (p < 0,05).
 6. **Variáveis de solo não podem ser testadas como causa** com estes dados: todas são médias por sítio ou tratamento. O envfit mostra que pH, SOC e
    C/N se alinham com os eixos da PCoA (r² 0,30–0,47), mas isso reflete os locais. Para testá-las, seria preciso medir o solo por amostra.
 7. **Rarefação estável:** coeficiente de variação mediano entre 10 rarefações < 1 % (riqueza, Shannon, Faith).
