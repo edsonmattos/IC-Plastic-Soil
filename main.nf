@@ -129,6 +129,7 @@ process DADA2_DENOISE {
     path "rep-seqs.qza",       emit: rep_seqs
     path "denoising-stats.qza",emit: stats
     path "denoising-stats.qzv",emit: stats_viz
+    path "base-transition-stats.qza", emit: base_transition_stats, optional: true
 
     script:
     def denoise_cmd = params.paired_end ? "denoise-paired" : "denoise-single"
@@ -136,6 +137,8 @@ process DADA2_DENOISE {
         --p-trunc-len-r ${params.trunc_r} \\
         --p-trim-left-r ${params.trim_left_r} \\
         --p-max-ee-r ${params.max_ee_r}""" : ""
+    // QIIME2 >= 2024.x passou a exigir --o-base-transition-stats (antes era opcional).
+    def transition_arg = params.paired_end ? "--o-base-transition-stats base-transition-stats.qza" : ""
 
     """
     qiime dada2 ${denoise_cmd} \
@@ -148,6 +151,7 @@ process DADA2_DENOISE {
         --o-table table.qza \
         --o-representative-sequences rep-seqs.qza \
         --o-denoising-stats denoising-stats.qza \
+        ${transition_arg} \
         --verbose
 
     qiime metadata tabulate \
@@ -212,6 +216,8 @@ process FILTER_TABLE {
     path "table-filtered.qzv",     emit: table_viz
 
     script:
+    def metadata_file = file(params.metadata)
+    def metadata_arg = metadata_file.exists() ? "--m-metadata-file ${params.metadata}" : ""
     """
     qiime taxa filter-table \
         --i-table ${table} \
@@ -222,8 +228,10 @@ process FILTER_TABLE {
 
     qiime feature-table summarize \
         --i-table table-filtered.qza \
-        --m-sample-metadata-file ${params.metadata} \
-        --o-visualization table-filtered.qzv
+        ${metadata_arg} \
+        --o-feature-frequencies table-filtered-feature-freqs.qza \
+        --o-sample-frequencies table-filtered-sample-freqs.qza \
+        --o-summary table-filtered.qzv
     """
 }
 
@@ -267,7 +275,6 @@ process EXPORT {
     qiime tools export \
         --input-path ${taxonomy} \
         --output-path .
-    mv taxonomy.tsv taxonomy.tsv
     """
 }
 
